@@ -1,13 +1,45 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Search" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Buscar libros" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf002;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *" class="page__content">
+  <!-- Formulario de búsqueda: caja de texto y botón -->
+  <GridLayout row="0" columns="*, auto" class="formulario">
+    <TextField
+      col="0"
+      class="caja"
+      hint="Título, autor o género"
+      [(ngModel)]="texto"
+      returnKeyType="search"
+      (returnPress)="buscar()"
+    ></TextField>
+    <Button col="1" class="boton" text="Buscar" (tap)="buscar()"></Button>
+  </GridLayout>
+
+  <Label row="1" *ngIf="error" class="error" [text]="error" textWrap="true"></Label>
+  <ActivityIndicator row="1" *ngIf="cargando" busy="true" class="cargando"></ActivityIndicator>
+
+  <!-- Resultados que llegan del servidor Express -->
+  <ListView row="2" #lista [items]="resultados" separatorColor="#e0e0e0">
+    <ng-template let-libro="item">
+      <GridLayout columns="*, auto" class="fila">
+        <StackLayout col="0">
+          <Label class="titulo" [text]="libro.titulo" textWrap="true"></Label>
+          <Label class="sub" [text]="libro.autor + ' · ' + libro.genero"></Label>
+        </StackLayout>
+        <!-- Ícono para guardar como favorito -->
+        <Label
+          col="1"
+          class="estrella"
+          [text]="esFavorito(libro) ? '★' : '☆'"
+          (tap)="alternarFavorito(libro)"
+        ></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

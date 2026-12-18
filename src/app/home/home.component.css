@@ -1,0 +1,32 @@
+.saludo {
+  font-size: 20;
+  font-weight: bold;
+  margin: 12 16 4 16;
+}
+
+.vacio {
+  color: #6b7280;
+  margin: 8 16;
+}
+
+.fila {
+  padding: 12 16;
+}
+
+.titulo {
+  font-size: 18;
+  font-weight: bold;
+}
+
+.sub {
+  font-size: 13;
+  color: #6b7280;
+}
+
+.btn-quitar {
+  background-color: #6b7280;
+  color: white;
+  font-size: 12;
+  border-radius: 6;
+  margin: 0;
+}

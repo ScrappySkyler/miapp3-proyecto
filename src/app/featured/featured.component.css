@@ -1,0 +1,32 @@
+.vacio {
+  color: #6b7280;
+  margin: 16;
+}
+
+.fila {
+  padding: 12 16;
+}
+
+.estrella {
+  font-size: 28;
+  color: #f59e0b;
+  padding: 4 12 4 0;
+}
+
+.titulo {
+  font-size: 18;
+  font-weight: bold;
+}
+
+.sub {
+  font-size: 13;
+  color: #6b7280;
+}
+
+.btn-leer {
+  background-color: #1d4ed8;
+  color: white;
+  font-size: 12;
+  border-radius: 6;
+  margin: 0;
+}

@@ -1,0 +1,47 @@
+.formulario {
+  margin: 12;
+}
+
+.caja {
+  border-width: 1;
+  border-color: #1d4ed8;
+  border-radius: 8;
+  padding: 10;
+}
+
+.boton {
+  background-color: #1d4ed8;
+  color: white;
+  border-radius: 8;
+  margin: 0 0 0 8;
+}
+
+.error {
+  color: #dc2626;
+  margin: 4 16;
+}
+
+.cargando {
+  width: 30;
+  height: 30;
+}
+
+.fila {
+  padding: 12 16;
+}
+
+.titulo {
+  font-size: 18;
+  font-weight: bold;
+}
+
+.sub {
+  font-size: 13;
+  color: #6b7280;
+}
+
+.estrella {
+  font-size: 30;
+  color: #f59e0b;
+  padding: 8;
+}

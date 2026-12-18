@@ -1,13 +1,17 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Ajustes" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="page__content ajustes">
+  <Label class="etiqueta" text="Usuario guardado"></Label>
+  <Label class="valor" [text]="nombreGuardado"></Label>
+
+  <Label class="etiqueta" text="Editar nombre de usuario"></Label>
+  <TextField class="caja" hint="Tu nombre" [(ngModel)]="nombreNuevo"></TextField>
+  <Button class="boton" text="Guardar" (tap)="guardar()"></Button>
+</StackLayout>

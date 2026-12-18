@@ -2,8 +2,8 @@
   <GridLayout tkDrawerContent rows="auto, *" class="nt-drawer__content">
     <StackLayout row="0" class="nt-drawer__header">
       <Image class="nt-drawer__header-image fas t-36" src="font://&#xf2bd;"></Image>
-      <Label class="nt-drawer__header-brand" text="User Name"></Label>
-      <Label class="nt-drawer__header-footnote" text="username@mail.com"></Label>
+      <Label class="nt-drawer__header-brand" text="Mi biblioteca"></Label>
+      <Label class="nt-drawer__header-footnote" text="Buscar, guardar y leer"></Label>
     </StackLayout>
 
     <ScrollView row="1" class="nt-drawer__body">
@@ -14,18 +14,8 @@
           [class.-selected]="isComponentSelected('/home')"
           (tap)="onNavItemTap('/home')"
         >
-          <Label col="0" text="&#xf015;" class="nt-icon fas"></Label>
-          <Label col="1" text="Home" class="p-r-10"></Label>
-        </GridLayout>
-
-        <GridLayout
-          columns="auto, *"
-          class="nt-drawer__list-item"
-          [class.-selected]="isComponentSelected('/browse')"
-          (tap)="onNavItemTap('/browse')"
-        >
-          <Label col="0" text="&#xf1ea;" class="nt-icon far"></Label>
-          <Label col="1" text="Browse" class="p-r-10"></Label>
+          <Label col="0" text="&#xf02d;" class="nt-icon fas"></Label>
+          <Label col="1" text="Leyendo ahora" class="p-r-10"></Label>
         </GridLayout>
 
         <GridLayout
@@ -35,7 +25,7 @@
           (tap)="onNavItemTap('/search')"
         >
           <Label col="0" text="&#xf002;" class="nt-icon fas"></Label>
-          <Label col="1" text="Search" class="p-r-10"></Label>
+          <Label col="1" text="Buscar libros" class="p-r-10"></Label>
         </GridLayout>
 
         <GridLayout
@@ -45,7 +35,7 @@
           (tap)="onNavItemTap('/featured')"
         >
           <Label col="0" text="&#xf005;" class="nt-icon fas"></Label>
-          <Label col="1" text="Featured" class="p-r-10"></Label>
+          <Label col="1" text="Favoritos" class="p-r-10"></Label>
         </GridLayout>
 
         <StackLayout class="hr"></StackLayout>
@@ -57,7 +47,7 @@
           (tap)="onNavItemTap('/settings')"
         >
           <Label col="0" text="&#xf013;" class="nt-icon fas"></Label>
-          <Label col="1" text="Settings" class="p-r-10"></Label>
+          <Label col="1" text="Ajustes" class="p-r-10"></Label>
         </GridLayout>
       </StackLayout>
     </ScrollView>

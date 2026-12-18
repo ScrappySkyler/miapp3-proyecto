@@ -1,13 +1,32 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Featured" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf005;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, *" class="page__content">
+  <Label
+    row="0"
+    class="vacio"
+    *ngIf="(favoritos$ | async)?.length === 0"
+    text="Todavía no tienes favoritos. Búscalos en “Buscar libros” y toca la estrella."
+    textWrap="true"
+  ></Label>
+
+  <ListView row="1" [items]="favoritos$ | async" separatorColor="#e0e0e0">
+    <ng-template let-libro="item">
+      <GridLayout columns="auto, *, auto" class="fila">
+        <Label col="0" class="estrella" text="★" (tap)="quitar(libro)"></Label>
+        <StackLayout col="1">
+          <Label class="titulo" [text]="libro.titulo" textWrap="true"></Label>
+          <Label class="sub" [text]="libro.autor + ' · ' + libro.genero"></Label>
+        </StackLayout>
+        <!-- Botón "Leer ahora": despacha un action al store de Redux -->
+        <Button col="2" class="btn-leer" text="Leer ahora" (tap)="leerAhora(libro)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

@@ -1,0 +1,28 @@
+.ajustes {
+  padding: 16;
+}
+
+.etiqueta {
+  font-weight: bold;
+  margin-top: 16;
+}
+
+.valor {
+  font-size: 22;
+  color: #1d4ed8;
+}
+
+.caja {
+  border-width: 1;
+  border-color: #1d4ed8;
+  border-radius: 8;
+  padding: 10;
+  margin-top: 6;
+}
+
+.boton {
+  background-color: #1d4ed8;
+  color: white;
+  border-radius: 8;
+  margin-top: 12;
+}

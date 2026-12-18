@@ -1,13 +1,32 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Leyendo ahora" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *" class="page__content">
+  <Label row="0" class="saludo" [text]="'Hola, ' + nombre"></Label>
+  <Label
+    row="1"
+    class="vacio"
+    *ngIf="(leyendo$ | async)?.length === 0"
+    text="Aún no tienes libros en lectura. Ve a Favoritos y toca “Leer ahora”."
+    textWrap="true"
+  ></Label>
+
+  <!-- Lista reactiva con select del Store de Redux (async) -->
+  <ListView row="2" [items]="leyendo$ | async" separatorColor="#e0e0e0">
+    <ng-template let-libro="item">
+      <GridLayout columns="*, auto" class="fila">
+        <StackLayout col="0">
+          <Label class="titulo" [text]="libro.titulo" textWrap="true"></Label>
+          <Label class="sub" [text]="libro.autor + ' · ' + libro.genero"></Label>
+        </StackLayout>
+        <Button col="1" class="btn-quitar" text="Terminé" (tap)="dejarDeLeer(libro)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>
